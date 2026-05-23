@@ -1,0 +1,11 @@
+# Credenciais e Segredos
+.env
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+
+# IDEs
+.vscode/
