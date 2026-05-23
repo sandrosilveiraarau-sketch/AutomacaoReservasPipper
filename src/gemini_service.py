@@ -19,10 +19,13 @@ class GeminiService:
     def extrair_dados_reserva(self, texto_mensagem: str) -> dict:
         """Extrai dados da mensagem bruta e retorna um dicionário Python."""
         try:
-            response = self.model.generate_content(texto_mensagem)
-            # Limpeza adicional para garantir JSON puro
-            json_text = response.text.replace('```json', '').replace('```', '').strip()
-            return json.loads(json_text)
+            # Força o modelo a responder estritamente em formato JSON
+            response = self.model.generate_content(
+                texto_mensagem,
+                generation_config={"response_mime_type": "application/json"}
+            )
+            
+            return json.loads(response.text)
         except Exception as e:
             print(f"Erro ao processar dados com Gemini: {e}")
             return None
